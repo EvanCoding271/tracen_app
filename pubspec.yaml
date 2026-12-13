@@ -1,0 +1,31 @@
+name: tracen_restaurant
+description: Tracen Restaurant reservation and pre-order app, built from the Milestone 1 Figma design.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: Aladin
+      fonts:
+        - asset: assets/fonts/Aladin-Regular.ttf
+    - family: InriaSerif
+      fonts:
+        - asset: assets/fonts/InriaSerif-Bold.ttf
+          weight: 700
