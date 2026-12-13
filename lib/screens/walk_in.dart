@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../theme.dart';
 import '../widgets.dart';
 import 'flow_page.dart';
@@ -22,8 +23,12 @@ class _WalkInScreenState extends State<WalkInScreen> {
       title: 'Walk-in check-in',
       subtitle: "Let the host know you're here.",
       buttonLabel: 'Request walk-in table',
-      onButton: () => Navigator.of(context)
-          .pushReplacement(MaterialPageRoute<void>(builder: (_) => WalkInConfirmedScreen(guests: _guests))),
+      onButton: () => Navigator.of(context).pushReplacement(
+        motionRoute<void>(
+          motion: Motion.fade,
+          builder: (_) => WalkInConfirmedScreen(guests: _guests),
+        ),
+      ),
       children: [
         FlowCard(
           children: [

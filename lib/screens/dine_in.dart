@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -53,7 +54,7 @@ class DineInScreen extends StatelessWidget {
                                 label: 'Order food',
                                 icon: Icons.shopping_bag_outlined,
                                 onTap: () => Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute<void>(builder: (_) => ReservationScreen(world: world)),
+                                  motionRoute<void>(builder: (_) => ReservationScreen(world: world)),
                                 ),
                               ),
                             ),

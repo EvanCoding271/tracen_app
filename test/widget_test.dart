@@ -41,11 +41,12 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const TracenApp());
-    await tester.enterText(find.byType(TextFormField).at(0), 'Evan Prodigo');
-    await tester.enterText(find.byType(TextFormField).at(1), 'guest@example.com');
-    await tester.enterText(find.byType(TextFormField).at(2), 'password');
+    await tester.enterText(find.byType(TextFormField).first, 'guest@example.com');
+    await tester.enterText(find.byType(TextFormField).last, 'password');
     await tester.ensureVisible(find.text('Sign in'));
     await tester.tap(find.text('Sign in'));
+    // The short simulated sign-in request.
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.text('Featured game menus'), findsOneWidget);
 

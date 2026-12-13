@@ -1,7 +1,5 @@
 analyzer:
   errors:
     deprecated_member_use: info
-  exclude:
-    - build/**
 formatter:
   page_width: 110

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../state.dart';
 import '../theme.dart';
 import 'booking.dart';
@@ -41,13 +42,13 @@ class _ShellState extends State<Shell> {
               if (speed.abs() < 300) return;
               state.selectTab(state.tab + (speed < 0 ? 1 : -1));
             },
-            child: IndexedStack(
+            child: SlidingTabs(
               index: state.tab,
               children: [
                 for (var i = 0; i < _roots.length; i++)
                   Navigator(
                     key: keys[i],
-                    onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => _roots[i]),
+                    onGenerateRoute: (_) => motionRoute<void>(builder: (_) => _roots[i]),
                   ),
               ],
             ),

@@ -35,10 +35,7 @@ class _MenuScreenState extends State<MenuScreen> {
         filled: true,
         fillColor: p.surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(999),
-          borderSide: BorderSide.none,
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
       ),
     );
 
@@ -72,10 +69,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 child: Text('No dishes match "${_query.trim()}".', style: inter(13, color: p.muted)),
               );
             }
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: DishCard(results[index - 2]),
-            );
+            return Padding(padding: const EdgeInsets.only(bottom: 10), child: DishCard(results[index - 2]));
           },
         ),
       );

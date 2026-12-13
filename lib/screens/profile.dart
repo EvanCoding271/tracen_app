@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -19,7 +20,7 @@ class ProfileScreen extends StatelessWidget {
       (
         Icons.settings_outlined,
         'Settings',
-        () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+        () => Navigator.of(context).push(motionRoute<void>(builder: (_) => const SettingsScreen())),
       ),
       (Icons.bookmark, 'Saved Menus', () => openInTab(context, 3, const SavedMenusScreen())),
       (Icons.notifications_none, 'Notifications', () => openInTab(context, 3, const NotificationsScreen())),
@@ -103,10 +104,10 @@ class ProfileScreen extends StatelessWidget {
               minimumSize: const Size.fromHeight(44),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
-            onPressed: () => Navigator.of(
-              context,
-              rootNavigator: true,
-            ).pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => const LoginScreen()), (_) => false),
+            onPressed: () => Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+              motionRoute<void>(motion: Motion.signOut, builder: (_) => const LoginScreen()),
+              (_) => false,
+            ),
             child: Text('Sign Out', style: inter(16, weight: 700, color: Palette.pink)),
           ),
         ],

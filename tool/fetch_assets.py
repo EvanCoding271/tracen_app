@@ -12,7 +12,6 @@ import urllib.request
 
 BASE = "https://www.figma.com/api/mcp/asset/"
 IMAGES = {
-    "login_hero": "790ff1ae-67bc-4370-9c6a-d4b1a1997612/f2562c61a970c34b.png",
     "hero_back": "e007014b-58d5-417a-bafb-7e7b936c93d1/dfc282a2137c602a.png",
     "hero_art": "e007014b-58d5-417a-bafb-7e7b936c93d1/b4f29b9e5fb50066.png",
     "card_astral": "e007014b-58d5-417a-bafb-7e7b936c93d1/1dd3508785b9bcac.png",

@@ -1,0 +1,24 @@
+Save one screenshot of each screen here, using these names:
+
+01-sign-in.png
+02-home.png
+03-menu.png
+04-themed-menu.png
+05-umamusume.png
+06-dish.png
+07-restaurant.png
+08-dine-in.png
+09-cart.png
+10-checkout.png
+11-order-confirmed.png
+12-walk-in.png
+13-walk-in-confirmed.png
+14-booking.png
+15-unavailable.png
+16-confirmed.png
+17-cancelled.png
+18-profile.png
+19-saved-menus.png
+20-notifications.png
+21-reminder.png
+22-settings.png

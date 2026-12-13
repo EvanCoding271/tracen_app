@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../models.dart';
 import '../state.dart';
 import 'dish.dart';
@@ -22,21 +23,22 @@ void openInTab(BuildContext context, int tab, Widget page, {bool fresh = false})
   Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
   state.selectTab(tab);
   if (fresh) state.tabKeys[tab].currentState?.popUntil((route) => route.isFirst);
-  state.tabKeys[tab].currentState?.push(MaterialPageRoute<void>(builder: (_) => page));
+  state.tabKeys[tab].currentState?.push(motionRoute<void>(motion: Motion.fade, builder: (_) => page));
 }
 
 /// Themed menu keeps the bottom bar, so it opens inside the current tab.
 /// Umamusume has its own page in the design.
 void openThemedMenu(BuildContext context, World? world) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  motionRoute<void>(
+    motion: Motion.fade,
     builder: (_) =>
         world == World.umamusume ? const UmamusumeScreen() : ThemedMenuScreen(initialWorld: world),
   ),
 );
 
 /// Dish and reservation pages are full screen.
-void openFullScreen(BuildContext context, Widget page) =>
-    Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => page));
+void openFullScreen(BuildContext context, Widget page, {Motion motion = Motion.slide}) =>
+    Navigator.of(context, rootNavigator: true).push(motionRoute<void>(motion: motion, builder: (_) => page));
 
 void openDish(BuildContext context, Dish dish) => openFullScreen(context, DishScreen(dish: dish));
 

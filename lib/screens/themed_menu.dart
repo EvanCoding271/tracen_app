@@ -21,75 +21,76 @@ class DishCard extends StatelessWidget {
         final saved = state.saved.contains(dish.world);
         showMessage(
           context,
-          saved ? 'Saved ${dish.world.dining} to your menus.' : 'Removed ${dish.world.dining} from saved menus.',
+          saved
+              ? 'Saved ${dish.world.dining} to your menus.'
+              : 'Removed ${dish.world.dining} from saved menus.',
         );
       },
-      onDoubleTap: () => openDish(context, dish),
       child: AppCard(
-      padding: EdgeInsets.zero,
-      radius: 14,
-      onTap: () => openDish(context, dish),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              width: 116,
-              child: Stack(children: [Positioned.fill(child: Art(dish.image))]),
-            ),
-            Expanded(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 112),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            dish.world.game.toUpperCase(),
-                            style: inter(8, weight: 800, color: dish.world.color),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(dish.shortName, style: inter(14, color: p.text)),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Character-inspired signature · collectible card included',
-                            style: inter(9, color: p.muted, height: 1.35),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          // The menu price includes the first upgrade for Neko Soup, as in the design.
-                          Expanded(
-                            child: Text(
-                              '₱${dish == neko ? dish.price + dish.upgrades.first.price : dish.price}',
-                              style: inter(18, color: p.text),
+        padding: EdgeInsets.zero,
+        radius: 14,
+        onTap: () => openDish(context, dish),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 116,
+                child: Stack(children: [Positioned.fill(child: Art(dish.image))]),
+              ),
+              Expanded(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 112),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              dish.world.game.toUpperCase(),
+                              style: inter(8, weight: 800, color: dish.world.color),
                             ),
-                          ),
-                          Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: Palette.pink,
-                              borderRadius: BorderRadius.circular(10),
+                            const SizedBox(height: 4),
+                            Text(dish.shortName, style: inter(14, color: p.text)),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Character-inspired signature · collectible card included',
+                              style: inter(9, color: p.muted, height: 1.35),
                             ),
-                            child: const Icon(Icons.add, size: 16, color: Colors.white),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            // The menu price includes the first upgrade for Neko Soup, as in the design.
+                            Expanded(
+                              child: Text(
+                                '₱${dish == neko ? dish.price + dish.upgrades.first.price : dish.price}',
+                                style: inter(18, color: p.text),
+                              ),
+                            ),
+                            Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: Palette.pink,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Icon(Icons.add, size: 16, color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }

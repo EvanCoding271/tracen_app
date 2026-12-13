@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -104,15 +105,13 @@ class ReservationScreen extends StatelessWidget {
     // There is no Umamusume dish page in the design, so it uses the Teyvat one.
     final dish = world == World.astral ? dreamCone : neko;
     Future<void> openDishPage() async {
-      final added = await Navigator.of(context).push<bool>(
-        MaterialPageRoute<bool>(
-          builder: (_) => DishScreen(dish: dish, fromReservation: true),
-        ),
-      );
+      final added = await Navigator.of(context)
+          .push<bool>(motionRoute<bool>(builder: (_) => DishScreen(dish: dish, fromReservation: true)));
       if (added == true && context.mounted) {
         showMessage(context, 'Dish added to your order.');
       }
     }
+
     void reserve() {
       state.setGuests(2);
       goToTab(context, 2);
@@ -157,7 +156,10 @@ class ReservationScreen extends StatelessWidget {
                                 label: 'Reserve table',
                                 filled: false,
                                 onTap: () => Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute<void>(builder: (_) => DineInScreen(world: world)),
+                                  motionRoute<void>(
+                                    motion: Motion.fade,
+                                    builder: (_) => DineInScreen(world: world),
+                                  ),
                                 ),
                               ),
                             ),

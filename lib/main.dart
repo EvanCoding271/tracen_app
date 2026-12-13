@@ -32,6 +32,7 @@ class _TracenAppState extends State<TracenApp> {
         builder: (context) => MaterialApp(
           title: 'Tracen Restaurant',
           debugShowCheckedModeBanner: false,
+          themeAnimationDuration: Duration.zero,
           theme: buildTheme(Brightness.light),
           darkTheme: buildTheme(Brightness.dark),
           themeMode: AppScope.of(context).themeMode,

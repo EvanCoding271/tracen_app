@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../transitions.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -28,7 +29,8 @@ class CartScreen extends StatelessWidget {
       subtitle: 'Review your dishes before checkout.',
       buttonLabel: 'Proceed to checkout',
       onButton: () =>
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CheckoutScreen())),
+          Navigator.of(context)
+              .push(motionRoute<void>(motion: Motion.fade, builder: (_) => const CheckoutScreen())),
       children: [
         for (final line in state.order)
           FlowCard(
@@ -109,7 +111,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ? null
           : () {
               if (_dineIn) {
-                openFullScreen(context, DineInScreen(world: state.order.first.dish.world));
+                openFullScreen(
+                  context,
+                  DineInScreen(world: state.order.first.dish.world),
+                  motion: Motion.fade,
+                );
               } else {
                 final cartPages = state.tabKeys[1].currentState;
                 state.placeOrder();
