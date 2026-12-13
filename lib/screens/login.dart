@@ -72,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Art('login_hero', height: 268),
+                Art('login_hero', height: (MediaQuery.sizeOf(context).width * 0.60).clamp(220.0, 390.0)),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
                   child: Column(
