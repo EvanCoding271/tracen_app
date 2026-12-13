@@ -103,9 +103,16 @@ class ReservationScreen extends StatelessWidget {
     final p = Palette.of(context);
     // There is no Umamusume dish page in the design, so it uses the Teyvat one.
     final dish = world == World.astral ? dreamCone : neko;
-    void openDishPage() =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => DishScreen(dish: dish, fromReservation: true)));
+    Future<void> openDishPage() async {
+      final added = await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          builder: (_) => DishScreen(dish: dish, fromReservation: true),
+        ),
+      );
+      if (added == true && context.mounted) {
+        showMessage(context, 'Dish added to your order.');
+      }
+    }
     void reserve() {
       state.setGuests(2);
       goToTab(context, 2);

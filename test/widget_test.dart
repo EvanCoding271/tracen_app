@@ -7,6 +7,7 @@ import 'package:tracen_restaurant/state.dart';
 void main() {
   test('order total includes upgrades and quantity', () {
     expect(OrderLine(neko, [neko.upgrades.first], 2).total, 308);
+    expect(neko.priceWithUpgrades([neko.upgrades.first]), 154);
   });
 
   test('cannot pick a taken seat or more seats than guests', () {
@@ -40,8 +41,9 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const TracenApp());
-    await tester.enterText(find.byType(TextFormField).first, 'guest@example.com');
-    await tester.enterText(find.byType(TextFormField).last, 'password');
+    await tester.enterText(find.byType(TextFormField).at(0), 'Evan Prodigo');
+    await tester.enterText(find.byType(TextFormField).at(1), 'guest@example.com');
+    await tester.enterText(find.byType(TextFormField).at(2), 'password');
     await tester.ensureVisible(find.text('Sign in'));
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();

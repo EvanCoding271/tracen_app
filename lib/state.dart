@@ -8,7 +8,7 @@ class OrderLine {
   final List<Upgrade> upgrades;
   final int quantity;
 
-  int get total => (dish.price + upgrades.fold<int>(0, (sum, u) => sum + u.price)) * quantity;
+  int get total => dish.priceWithUpgrades(upgrades) * quantity;
 }
 
 class Booking {
@@ -25,6 +25,7 @@ class AppState extends ChangeNotifier {
 
   ThemeMode themeMode = ThemeMode.dark;
   String email = 'EvaneaserScrooge@hotmail.com';
+  String userName = 'Evan Prodigo';
   int tab = 0;
 
   final List<OrderLine> order = [];
@@ -54,8 +55,9 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void signIn(String address) {
+  void signIn(String address, {String? name}) {
     email = address;
+    if (name != null && name.trim().isNotEmpty) userName = name.trim();
     tab = 0;
     notifyListeners();
   }

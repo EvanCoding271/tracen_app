@@ -40,6 +40,11 @@ class Dish {
   final int price;
   final double heroAspect;
   final List<Upgrade> upgrades;
+
+  /// Returns the dish price plus the selected optional upgrades.
+  int priceWithUpgrades(Iterable<Upgrade> selectedUpgrades) {
+    return price + selectedUpgrades.fold<int>(0, (sum, upgrade) => sum + upgrade.price);
+  }
 }
 
 const _candle = Upgrade('Birthday voice-line candle', 'Character audio plays tableside', 3);

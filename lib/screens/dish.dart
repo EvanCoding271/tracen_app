@@ -97,7 +97,7 @@ class _DishScreenState extends State<DishScreen> {
                 state.addToOrder(line);
                 final navigator = Navigator.of(context);
                 if (widget.fromReservation) {
-                  navigator.pop();
+                  navigator.pop(true);
                 } else {
                   openInTab(context, 1, const CartScreen());
                 }
@@ -121,13 +121,17 @@ class _UpgradeRow extends StatelessWidget {
     final p = Palette.of(context);
     return Semantics(
       checked: selected,
-      child: Material(
-        color: selected ? Palette.pink.withValues(alpha: 0.08) : p.surface,
-        shape: RoundedRectangleBorder(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          color: selected ? Palette.pink.withValues(alpha: 0.08) : p.surface,
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: selected ? Palette.pink : p.border),
+          border: Border.all(color: selected ? Palette.pink : p.border),
         ),
-        child: InkWell(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: Padding(
@@ -161,6 +165,7 @@ class _UpgradeRow extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

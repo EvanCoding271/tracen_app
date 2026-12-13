@@ -24,26 +24,68 @@ class _MenuScreenState extends State<MenuScreen> {
     final results = dishes
         .where((d) => '${d.name} ${d.shortName} ${d.world.game}'.toLowerCase().contains(query))
         .toList();
+
+    Widget searchField() => TextField(
+      onChanged: (value) => setState(() => _query = value),
+      style: inter(16, color: p.text),
+      decoration: InputDecoration(
+        hintText: 'Search Dishes',
+        hintStyle: inter(16, color: p.muted),
+        suffixIcon: Icon(Icons.search, color: p.muted),
+        filled: true,
+        fillColor: p.surface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(999),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    );
+
+    if (query.isNotEmpty) {
+      return Scaffold(
+        body: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+          itemCount: results.isEmpty ? 3 : results.length + 2,
+          itemBuilder: (context, index) {
+            if (index == 0) return searchField();
+            if (index == 1) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  children: [
+                    for (final (label, world) in const [
+                      ('All', null),
+                      ('Honkai: SR', World.astral),
+                      ('Genshin Impact', World.teyvat),
+                    ])
+                      ActionChip(label: Text(label), onPressed: () => openThemedMenu(context, world)),
+                  ],
+                ),
+              );
+            }
+            if (results.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text('No dishes match "${_query.trim()}".', style: inter(13, color: p.muted)),
+              );
+            }
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: DishCard(results[index - 2]),
+            );
+          },
+        ),
+      );
+    }
+
     return Scaffold(
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
         children: [
-          TextField(
-            onChanged: (value) => setState(() => _query = value),
-            style: inter(16, color: const Color(0xFF1D1B20)),
-            decoration: InputDecoration(
-              hintText: 'Search Dishes',
-              hintStyle: inter(16, color: const Color(0xFF49454F)),
-              suffixIcon: const Icon(Icons.search, color: Color(0xFF49454F)),
-              filled: true,
-              fillColor: const Color(0xFFECE6F0),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(999),
-                borderSide: BorderSide.none,
-              ),
-            ),
-          ),
+          searchField(),
           const SizedBox(height: 24),
           Wrap(
             alignment: WrapAlignment.center,

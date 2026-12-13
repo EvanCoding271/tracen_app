@@ -14,7 +14,18 @@ class DishCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    return AppCard(
+    return GestureDetector(
+      onLongPress: () {
+        final state = AppScope.of(context);
+        state.toggleSaved(dish.world);
+        final saved = state.saved.contains(dish.world);
+        showMessage(
+          context,
+          saved ? 'Saved ${dish.world.dining} to your menus.' : 'Removed ${dish.world.dining} from saved menus.',
+        );
+      },
+      onDoubleTap: () => openDish(context, dish),
+      child: AppCard(
       padding: EdgeInsets.zero,
       radius: 14,
       onTap: () => openDish(context, dish),
@@ -78,6 +89,7 @@ class DishCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

@@ -14,20 +14,27 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _form = GlobalKey<FormState>();
+  final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _hidden = true;
+  bool _loading = false;
 
   @override
   void dispose() {
+    _name.dispose();
     _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
-  void _signIn() {
-    if (!_form.currentState!.validate()) return;
-    AppScope.of(context).signIn(_email.text.trim());
+  Future<void> _signIn() async {
+    if (_loading || !_form.currentState!.validate()) return;
+    setState(() => _loading = true);
+    // Simulate a short sign-in request so the user can see a loading state.
+    await Future.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    AppScope.of(context).signIn(_email.text.trim(), name: _name.text.trim());
     Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const Shell()));
   }
 
@@ -78,6 +85,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         style: inter(12, color: p.muted, height: 1.4),
                       ),
                       const SizedBox(height: 14),
+                      label('Full name'),
+                      TextFormField(
+                        controller: _name,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        style: inter(13, color: p.text),
+                        decoration: _decoration(p, 'Your full name', Icons.person_outline),
+                        validator: (v) => (v ?? '').trim().length < 2
+                            ? 'Enter your full name'
+                            : null,
+                      ),
+                      const SizedBox(height: 10),
                       label('Email'),
                       TextFormField(
                         controller: _email,
@@ -123,13 +142,22 @@ class _LoginScreenState extends State<LoginScreen> {
                       SizedBox(
                         width: 182,
                         child: PinkButton(
-                          label: 'Sign in',
-                          icon: Icons.arrow_forward,
+                          label: _loading ? 'Signing in...' : 'Sign in',
+                          icon: _loading ? null : Icons.arrow_forward,
                           iconAfter: true,
                           height: 52,
-                          onTap: _signIn,
+                          onTap: _loading ? null : _signIn,
                         ),
                       ),
+                      if (_loading) ...[
+                        const SizedBox(height: 12),
+                        const Center(
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Palette.pink,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 8),
                       Center(
                         child: TextButton(

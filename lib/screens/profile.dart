@@ -56,7 +56,7 @@ class ProfileScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Evan Prodigo', style: inter(21, color: p.text)),
+                    Text(state.userName, style: inter(21, color: p.text)),
                     const SizedBox(height: 6),
                     Text(
                       state.email,

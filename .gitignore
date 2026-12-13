@@ -2,5 +2,3 @@
 build/
 *.iml
 .idea/
-# Widget Preview related
-.widget_preview/
